@@ -5,6 +5,7 @@ import { S } from "./styles";
 import SelectorJuegos from "./SelectorJuegos";
 import CargandoDado from "./CargandoDado";
 import { useLatido } from "./shared/useLatido.js";
+import BotonSonido from "./shared/BotonSonido.jsx";
 
 // Cada juego se descarga solo cuando alguien lo elige: el menú abre con una
 // fracción del código (y los mazos de CAH no viajan si juegas otra cosa).
@@ -36,7 +37,20 @@ function leerInvitacionDeUrl() {
   return { codigo, juego: JUEGOS_VALIDOS.includes(juego) ? juego : "cah" };
 }
 
+const JUEGOS_CON_SONIDO = ["cah", "rebanar", "semaforo", "dados", "rocola", "pontepedo"];
+
+// Muestra el interruptor de sonido solo dentro de los juegos que suenan (Money Road trae el suyo).
 export default function App() {
+  const [juegoActual, setJuegoActual] = useState(null);
+  return (
+    <>
+      <AppBase alCambiarJuego={setJuegoActual} />
+      {juegoActual && JUEGOS_CON_SONIDO.includes(juegoActual) && <BotonSonido />}
+    </>
+  );
+}
+
+function AppBase({ alCambiarJuego }) {
   const [uid, setUid] = useState(null);
   const [codigo, setCodigo] = useState(null);
   const [sala, setSala] = useState(null);
@@ -45,6 +59,7 @@ export default function App() {
   const codigoInicial = invitacion.codigo;
   // Un link de invitación salta directo a ese juego sin pasar por el menú.
   const [juego, setJuego] = useState(invitacion.juego);
+  useEffect(() => { alCambiarJuego(juego); }, [juego]);
 
   useEffect(() => {
     if (!configuracionValida) return;

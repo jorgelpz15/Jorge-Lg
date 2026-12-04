@@ -5,11 +5,14 @@ import {
   NUM_LUCES, MS_ENTRE_LUCES,
 } from "./salaSemaforo.js";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { useSonidoFase } from "../shared/useSonidoFase.js";
+import { sonar } from "../shared/sonidos.js";
 import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
 
 export default function JuegoSemaforo({ sala, uid, codigo, onSalir }) {
+  useSonidoFase(sala, uid);
   const [ahora, setAhora] = useState(() => Date.now());
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [cargandoRevancha, setCargandoRevancha] = useState(false);
@@ -43,9 +46,9 @@ export default function JuegoSemaforo({ sala, uid, codigo, onSalir }) {
     const timers = [];
     for (let i = 1; i <= NUM_LUCES; i++) {
       const faltan = inicioMs + i * MS_ENTRE_LUCES - Date.now();
-      timers.push(setTimeout(() => setLucesEncendidas(i), Math.max(0, faltan)));
+      timers.push(setTimeout(() => { setLucesEncendidas(i); sonar("luz"); }, Math.max(0, faltan)));
     }
-    timers.push(setTimeout(() => setApagadas(true), Math.max(0, lucesOffMs - Date.now())));
+    timers.push(setTimeout(() => { setApagadas(true); sonar("apagon"); }, Math.max(0, lucesOffMs - Date.now())));
     return () => timers.forEach(clearTimeout);
   }, [sala.fase, sala.ronda, horaInicioMs, sala.demoraMs]);
 
@@ -73,6 +76,7 @@ export default function JuegoSemaforo({ sala, uid, codigo, onSalir }) {
     const ahoraMs = Date.now();
     const lucesOffMs = lucesOffMsRef.current;
     const falso = !lucesOffMs || ahoraMs < lucesOffMs;
+    if (falso) sonar("falso");
     enviarReaccion(codigo, uid, { falso, reaccionMs: falso ? null : ahoraMs - lucesOffMs });
   }
 

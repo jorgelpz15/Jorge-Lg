@@ -3,6 +3,7 @@ import { S } from "../styles.js";
 import { estaConectado } from "../shared/presencia.js";
 import ConfirmarSalidaDialog from "../shared/ConfirmarSalidaDialog.jsx";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { useSonidoFase } from "../shared/useSonidoFase.js";
 import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import {
   iniciarJuego, sugerirCancion, confirmarCancion, enviarRespuesta, avanzar,
@@ -13,6 +14,7 @@ import BotonSalir from "../shared/BotonSalir.jsx";
 const NOMBRES_ERA = { "70s": "70s", "80s": "80s", "90s": "90s", "2000s": "2000s", hoy: "Hoy" };
 
 export default function JuegoRocola({ sala, uid, codigo, onSalir }) {
+  useSonidoFase(sala, uid);
   const [ahora, setAhora] = useState(() => Date.now());
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [cargandoRevancha, setCargandoRevancha] = useState(false);

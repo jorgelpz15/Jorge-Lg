@@ -3,6 +3,7 @@ import { S } from "../styles.js";
 import { REGLAS, mazoNuevo, shuffle } from "./salaPontePedo.js";
 import ModalReglas from "./ModalReglas.jsx";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { sonar } from "../shared/sonidos.js";
 
 // Modo "un solo dispositivo": todo vive en memoria local (sin sala, sin
 // Firestore, sin internet). Pensado para pasar un solo celular/iPad entre
@@ -40,6 +41,7 @@ export default function PantallaPontePedoSolo({ onSalir }) {
     setMazo(m);
     setDescarte(d);
     setCartaActual(carta);
+    sonar(carta.valor === "JOKER" ? "joker" : "carta");
     setTick((t) => t + 1);
     setTimeout(() => setSacando(false), 250);
   }

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { S } from "../styles.js";
 import { ajustarNumDados, tirarDados, salirDeSala, MIN_DADOS, MAX_DADOS } from "./salaDados.js";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
+import { sonar } from "../shared/sonidos.js";
 
 
 // Posiciones de los puntos en una cuadrícula 3x3, como un dado de verdad.
@@ -56,6 +57,15 @@ export default function PantallaDados({ sala, uid, codigo, onSalir }) {
     const t = setInterval(() => setAhora(Date.now()), 5000);
     return () => clearInterval(t);
   }, []);
+
+  // El traqueteo suena en TODOS los celulares cada vez que alguien tira (no al entrar a la sala).
+  const tiroActual = sala.ultimoTiro;
+  const claveTiro = tiroActual ? `${tiroActual.en?.seconds ?? ""}-${tiroActual.en?.nanoseconds ?? ""}-${tiroActual.valores.join("")}` : null;
+  const claveTiroPrevia = useRef(claveTiro);
+  useEffect(() => {
+    if (claveTiro && claveTiro !== claveTiroPrevia.current) sonar("dados");
+    claveTiroPrevia.current = claveTiro;
+  }, [claveTiro]);
 
   useEffect(() => {
     setNumDadosLocal(sala.numDados);

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { sonar } from "../shared/sonidos.js";
 import { S } from "../styles.js";
 import { sacarCarta, establecerRegla, reiniciarMazo, salirDeSala, REGLAS } from "./salaPontePedo.js";
 import ModalReglas from "./ModalReglas.jsx";
@@ -24,6 +25,13 @@ export default function PantallaPontePedo({ sala, uid, codigo, onSalir }) {
   const yo = sala.jugadores[uid];
   const carta = sala.cartaActual;
   const info = carta ? REGLAS[carta.valor] : null;
+  // Suena en todos los celulares cuando alguien saca carta (no al entrar a una sala que ya tenía una).
+  const claveCarta = carta ? `${carta.en?.seconds ?? ""}-${carta.en?.nanoseconds ?? ""}-${carta.valor}${carta.palo}` : null;
+  const claveCartaPrevia = useRef(claveCarta);
+  useEffect(() => {
+    if (claveCarta && claveCarta !== claveCartaPrevia.current) sonar(carta.valor === "JOKER" ? "joker" : "carta");
+    claveCartaPrevia.current = claveCarta;
+  }, [claveCarta]);
 
   useEffect(() => {
     const t = setInterval(() => setAhora(Date.now()), 5000);

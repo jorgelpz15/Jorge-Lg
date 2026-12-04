@@ -3,6 +3,8 @@ import { S } from "../styles.js";
 import { LIENZO, puntosDesdeFirestore } from "./figuras.js";
 import { avanzar, enviarCorte, iniciarJuego, jugarOtraVez, salirDeSala, salirDeSalaEnEspera } from "./salaRebanar.js";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { useSonidoFase } from "../shared/useSonidoFase.js";
+import { sonar } from "../shared/sonidos.js";
 import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
@@ -44,6 +46,7 @@ function FiguraSvg({ puntos, svgRef, children, onPointerDown, onPointerMove, onP
 }
 
 export default function JuegoRebanar({ sala, uid, codigo, onSalir }) {
+  useSonidoFase(sala, uid);
   const [ahora, setAhora] = useState(() => Date.now());
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [cargandoRevancha, setCargandoRevancha] = useState(false);
@@ -168,6 +171,7 @@ export default function JuegoRebanar({ sala, uid, codigo, onSalir }) {
 
     async function confirmarCorte(a, b) {
       if (!a || !b) return;
+      sonar("corte");
       await enviarCorte(codigo, uid, a, b);
     }
 

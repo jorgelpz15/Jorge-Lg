@@ -7,6 +7,7 @@ import {
   jugarOtraVez, salirDeSala,
 } from "./sala";
 import ComoSeJuega from "./ComoSeJuega";
+import { useSonidoFase } from "./shared/useSonidoFase.js";
 import { RegistrarMarcador } from "./MarcadorNoche";
 import { estaConectado } from "./shared/presencia.js";
 import BotonSalir from "./shared/BotonSalir.jsx";
@@ -58,6 +59,7 @@ function calcularRecomendacion(sala, remitente) {
 }
 
 export default function Game({ sala, uid, codigo, onSalir }) {
+  useSonidoFase(sala, uid);
   const [selected, setSelected] = useState([]);
   const [mostrarRefresh, setMostrarRefresh] = useState(false);
   const [vistaShotMgr, setVistaShotMgr] = useState(false);
