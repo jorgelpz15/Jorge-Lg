@@ -12,7 +12,7 @@ if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D
 const MS_ATURDIDO = 900;
 const MS_INVULNERABLE = 1800;
 
-export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial, onEstado, onFin, reloj = Date.now }) {
+export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial, onEstado, onFin, onEvento, reloj = Date.now }) {
   const ctx = canvas.getContext("2d");
   const finMs = inicioMs + duracionMs;
   const s = {
@@ -37,6 +37,8 @@ export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial,
   let ultimo = performance.now();
   let ultimoAviso = 0;
   let destruido = false;
+  let ultimaCuenta = null;
+  let avisoYa = false;
 
   function ajustarTamano() {
     const caja = canvas.parentElement.getBoundingClientRect();
@@ -78,6 +80,7 @@ export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial,
         s.recogidas.add(id);
         s.monedas++;
         s.destelloHasta = ahora + 160;
+        onEvento?.("moneda");
       }
     });
   }
@@ -89,6 +92,7 @@ export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial,
     s.aturdidoHasta = ahora + MS_ATURDIDO;
     s.invulnerableHasta = ahora + MS_INVULNERABLE;
     s.destelloHasta = ahora + 350;
+    onEvento?.("golpe");
     // El golpe te manda una fila atrás.
     s.fila = Math.max(0, s.fila - 1);
   }
@@ -237,6 +241,15 @@ export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial,
 
     if (enJuego(ahora)) chequearAtropello(ahora, t);
 
+    // Pitidos de la cuenta atrás y arranque (solo si la ronda no empezó hace rato).
+    if (ahora < inicioMs) {
+      const n = Math.ceil((inicioMs - ahora) / 1000);
+      if (n !== ultimaCuenta) { ultimaCuenta = n; onEvento?.("cuenta"); }
+    } else if (!avisoYa) {
+      avisoYa = true;
+      if (ahora < inicioMs + 400) onEvento?.("ya");
+    }
+
     // suavizado de movimiento (salto) y cámara
     dispFila += (s.fila - dispFila) * Math.min(1, dt * 20);
     dispCol += (s.col - dispCol) * Math.min(1, dt * 20);
@@ -256,6 +269,7 @@ export function crearMotor({ canvas, filas, inicioMs, duracionMs, estadoInicial,
     if (ahora >= finMs && !s.terminado) {
       s.terminado = true;
       onEstado?.({ cuenta: 0, restanteMs: 0, monedas: s.monedas, atropellos: s.atropellos, snapshot: snapshot() });
+      onEvento?.("fin");
       onFin?.({ monedas: s.monedas, atropellos: s.atropellos });
       return;
     }

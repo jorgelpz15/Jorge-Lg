@@ -6,6 +6,7 @@ import {
 } from "./salaMoneyRoad.js";
 import { pagosSugeridos, formatoDinero } from "./reparto.js";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
 import ConfirmarSalidaDialog from "../shared/ConfirmarSalidaDialog.jsx";
@@ -241,6 +242,10 @@ export default function JuegoMoneyRoad({ sala, uid, codigo, onSalir }) {
             <p style={{ color: "#8a8a8a", fontSize: 12, lineHeight: 1.5, margin: "8px 0 0" }}>{AVISO}</p>
           </div>
         )}
+        <RegistrarMarcador juego="moneyroad" firma={`${sala.codigo}|${ordenados.map((u) => `${nombreFinal(u)}:${final[u]?.saldo || 0}:${final[u]?.monedasTotal || 0}`).join(",")}`}
+          jugadores={ordenados.map(nombreFinal)}
+          ganadores={ordenados.length && (final[ordenados[0]]?.saldo || 0) > 0 ? [nombreFinal(ordenados[0])] : []}
+          saldos={Object.fromEntries(ordenados.map((u) => [nombreFinal(u), final[u]?.saldo || 0]))} />
         <button style={S.btnGold} disabled={cargandoRevancha} onClick={alJugarOtraVez}>
           {cargandoRevancha ? "Reiniciando…" : "🔁 Jugar otra vez"}
         </button>

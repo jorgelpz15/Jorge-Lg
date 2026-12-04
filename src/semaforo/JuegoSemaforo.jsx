@@ -5,6 +5,7 @@ import {
   NUM_LUCES, MS_ENTRE_LUCES,
 } from "./salaSemaforo.js";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
 
@@ -263,6 +264,9 @@ export default function JuegoSemaforo({ sala, uid, codigo, onSalir }) {
             </div>
           ))}
         </div>
+        <RegistrarMarcador juego="semaforo" firma={`${sala.codigo}|${ordenados.map((u) => `${sala.jugadores[u].nombre}:${sala.jugadores[u].rondasGanadas || 0}`).join(",")}`}
+          jugadores={ordenados.map((u) => sala.jugadores[u].nombre)}
+          ganadores={ordenados.length && (sala.jugadores[ordenados[0]].rondasGanadas || 0) > 0 ? [sala.jugadores[ordenados[0]].nombre] : []} />
         <button style={S.btnGold} disabled={cargandoRevancha} onClick={alJugarOtraVez}>
           {cargandoRevancha ? "Reiniciando…" : "🔁 Jugar otra vez"}
         </button>

@@ -7,6 +7,7 @@ import {
   jugarOtraVez, salirDeSala,
 } from "./sala";
 import ComoSeJuega from "./ComoSeJuega";
+import { RegistrarMarcador } from "./MarcadorNoche";
 import { estaConectado } from "./shared/presencia.js";
 import BotonSalir from "./shared/BotonSalir.jsx";
 
@@ -508,6 +509,9 @@ export default function Game({ sala, uid, codigo, onSalir }) {
             })}
           </div>
         </div>
+        <RegistrarMarcador juego="cah" firma={`${sala.codigo}|${sorted.map(([, j]) => `${j.nombre}:${j.estrellas || 0}`).join(",")}`}
+          jugadores={sorted.map(([, j]) => j.nombre)}
+          ganadores={sorted.filter(([, j]) => (j.estrellas || 0) === (sorted[0][1].estrellas || 0) && (sorted[0][1].estrellas || 0) > 0).map(([, j]) => j.nombre)} />
         <button style={S.btnGold} disabled={cargandoRevancha} onClick={alJugarOtraVez}>
           {cargandoRevancha ? "Reiniciando…" : "🔁 Jugar otra vez"}
         </button>

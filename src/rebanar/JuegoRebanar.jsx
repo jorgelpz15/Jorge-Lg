@@ -3,6 +3,7 @@ import { S } from "../styles.js";
 import { LIENZO, puntosDesdeFirestore } from "./figuras.js";
 import { avanzar, enviarCorte, iniciarJuego, jugarOtraVez, salirDeSala, salirDeSalaEnEspera } from "./salaRebanar.js";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import { estaConectado } from "../shared/presencia.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
 
@@ -338,6 +339,9 @@ export default function JuegoRebanar({ sala, uid, codigo, onSalir }) {
             </div>
           ))}
         </div>
+        <RegistrarMarcador juego="rebanar" firma={`${sala.codigo}|${ordenados.map((u) => `${sala.jugadores[u].nombre}:${sala.jugadores[u].rondasGanadas || 0}`).join(",")}`}
+          jugadores={ordenados.map((u) => sala.jugadores[u].nombre)}
+          ganadores={ordenados.length && (sala.jugadores[ordenados[0]].rondasGanadas || 0) > 0 ? [sala.jugadores[ordenados[0]].nombre] : []} />
         <button style={S.btnGold} disabled={cargandoRevancha} onClick={alJugarOtraVez}>
           {cargandoRevancha ? "Reiniciando…" : "🔁 Jugar otra vez"}
         </button>

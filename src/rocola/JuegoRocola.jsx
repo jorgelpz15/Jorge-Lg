@@ -3,6 +3,7 @@ import { S } from "../styles.js";
 import { estaConectado } from "../shared/presencia.js";
 import ConfirmarSalidaDialog from "../shared/ConfirmarSalidaDialog.jsx";
 import ComoSeJuega from "../ComoSeJuega.jsx";
+import { RegistrarMarcador } from "../MarcadorNoche.jsx";
 import {
   iniciarJuego, sugerirCancion, confirmarCancion, enviarRespuesta, avanzar,
   salirDeSalaEnEspera, jugarOtraVez, salirDeSala, djDeRonda, ERAS,
@@ -301,6 +302,9 @@ export default function JuegoRocola({ sala, uid, codigo, onSalir }) {
             </div>
           ))}
         </div>
+        <RegistrarMarcador juego="rocola" firma={`${sala.codigo}|${ordenados.map((u) => `${sala.jugadores[u].nombre}:${sala.jugadores[u].rondasGanadas || 0}`).join(",")}`}
+          jugadores={ordenados.map((u) => sala.jugadores[u].nombre)}
+          ganadores={ordenados.length && (sala.jugadores[ordenados[0]].rondasGanadas || 0) > 0 ? [sala.jugadores[ordenados[0]].nombre] : []} />
         <button style={S.btnGold} disabled={cargandoRevancha} onClick={alJugarOtraVez}>
           {cargandoRevancha ? "Reiniciando…" : "🔁 Jugar otra vez"}
         </button>

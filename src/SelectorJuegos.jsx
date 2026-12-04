@@ -3,6 +3,8 @@ import { S } from "./styles";
 import { MARCA_NOMBRE, linkWhatsApp } from "./marca";
 import LogoFulmia from "./LogoFulmia";
 import { contarClicWhatsApp } from "./metricas";
+import MarcadorNoche from "./MarcadorNoche";
+import { tablaMarcador } from "./marcador";
 
 const JUEGOS = [
   {
@@ -59,6 +61,8 @@ const JUEGOS = [
 export default function SelectorJuegos({ onElegir }) {
   const whatsapp = linkWhatsApp();
   const [copiado, setCopiado] = useState(false);
+  const [verMarcador, setVerMarcador] = useState(false);
+  const hayMarcador = tablaMarcador().length > 0;
 
   async function compartirApp() {
     const url = location.origin;
@@ -77,6 +81,8 @@ export default function SelectorJuegos({ onElegir }) {
       setTimeout(() => setCopiado(false), 2000);
     } catch { /* sin permiso de portapapeles, no pasa nada grave */ }
   }
+
+  if (verMarcador) return <MarcadorNoche onVolver={() => setVerMarcador(false)} />;
 
   return (
     <div style={{ ...S.page, justifyContent: "flex-start", padding: "36px 20px" }}>
@@ -116,7 +122,11 @@ export default function SelectorJuegos({ onElegir }) {
       <button style={{ ...S.navBtn, width: "100%", maxWidth: 380, marginTop: 20, color: "#ffd700" }} onClick={compartirApp}>
         <span key={copiado} className="fade-rise">{copiado ? "¡Link copiado! ✓" : "📤 Compartir esta app"}</span>
       </button>
+      {hayMarcador && (
+        <button style={{ ...S.navBtn, width: "100%", maxWidth: 380, marginTop: 10, color: "#ffd700" }} onClick={() => setVerMarcador(true)}>🏆 Marcador de la noche</button>
+      )}
       <div style={{ marginTop: 28, textAlign: "center" }}>
+        <p style={{ color: "#8a8a8a", fontSize: 12, margin: "0 0 2px" }}>Desarrollado por</p>
         {whatsapp ? (
           <a href={whatsapp} target="_blank" rel="noopener" onClick={contarClicWhatsApp} aria-label={`${MARCA_NOMBRE}, escribir por WhatsApp`}
             style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 44, minHeight: 44, padding: "7px 8px" }}>

@@ -3,6 +3,7 @@ import { crearMotor } from "./motor.js";
 import { generarMapa } from "./mapa.js";
 import { enviarProgreso, enviarResultado, inicioJuegoMs, finDeRondaMs, ahoraServidor, resultadoDe, DURACION_RONDA_MS } from "./salaMoneyRoad.js";
 import BotonSalir from "../shared/BotonSalir.jsx";
+import { efecto, fijarSonido, prepararAudio, sonidoActivo } from "./efectos.js";
 
 const CLAVE_SNAPSHOT = "moneyroad_snap";
 const UMBRAL_DESLIZAR = 24; // px mínimos para contar como deslizar y no como toque
@@ -22,6 +23,7 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
   const reintentosRef = useRef([]);
   const [hud, setHud] = useState({ cuenta: 3, restanteMs: DURACION_RONDA_MS, monedas: 0, atropellos: 0 });
   const [terminado, setTerminado] = useState(false);
+  const [sonido, setSonido] = useState(sonidoActivo);
 
   const horaInicioMs = sala.horaInicio ? sala.horaInicio.toMillis() : null;
   const yaEnvie = Boolean(resultadoDe(sala, uid));
@@ -52,6 +54,7 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
       inicioMs,
       duracionMs: DURACION_RONDA_MS,
       reloj: ahoraServidor,
+      onEvento: efecto,
       estadoInicial: leerSnapshot(codigo, ronda, horaInicioMs),
       onEstado: (e) => {
         hudRef.current = { monedas: e.monedas, atropellos: e.atropellos };
@@ -111,6 +114,7 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
     function alTeclear(e) {
       const m = motorRef.current;
       if (!m) return;
+      prepararAudio();
       const k = e.key;
       if (k === "ArrowUp" || k === "w" || k === " ") m.mover(0, 1);
       else if (k === "ArrowDown" || k === "s") m.mover(0, -1);
@@ -125,6 +129,7 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
 
   function alBajar(e) {
     if (toqueRef.current) return; // un segundo dedo no pisa el gesto en curso
+    prepararAudio();
     toqueRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* sin captura, se sigue igual */ }
   }
@@ -215,7 +220,14 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
       </div>
       <div style={{ textAlign: "center", padding: "2px 0 4px" }}>
         <p style={{ color: "#8a8a8a", fontSize: 12, margin: 0 }}>Toca = avanzar · desliza ← → para esquivar · ↓ para retroceder</p>
-        <BotonSalir onClick={onSalir} />
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
+          <button onClick={() => { const nuevo = !sonido; setSonido(nuevo); fijarSonido(nuevo); prepararAudio(); }}
+            aria-label={sonido ? "Silenciar sonido" : "Activar sonido"}
+            style={{ background: "none", border: "none", color: "#8a8a8a", fontSize: 12, minHeight: 44, minWidth: 44, padding: "0 10px", cursor: "pointer" }}>
+            {sonido ? "🔊 Sonido" : "🔇 Sin sonido"}
+          </button>
+          <BotonSalir onClick={onSalir} />
+        </div>
       </div>
     </div>
   );
