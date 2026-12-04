@@ -13,7 +13,7 @@ service cloud.firestore {
     function logueado() { return request.auth != null; }
     function codigoValido(c) { return c.matches('^[0-9]{4}$'); }
     function idContador(id) {
-      return id in ['whatsapp', 'salas_cah', 'salas_rebanar', 'salas_semaforo', 'salas_dados', 'salas_pontepedo', 'salas_rocola'];
+      return id in ['whatsapp', 'salas_cah', 'salas_rebanar', 'salas_semaforo', 'salas_dados', 'salas_pontepedo', 'salas_rocola', 'salas_moneyroad'];
     }
     function maxJugadores(n) { return request.resource.data.jugadores.size() <= n; }
 
@@ -44,6 +44,10 @@ service cloud.firestore {
         && request.resource.data.clics == 1;
       allow update: if logueado() && idContador(id) && request.resource.data.keys().hasOnly(['clics'])
         && request.resource.data.clics == resource.data.clics + 1;
+    }
+    match /salasMoneyRoad/{codigo} {
+      allow get: if logueado() && codigoValido(codigo);
+      allow create, update: if logueado() && codigoValido(codigo) && maxJugadores(8);
     }
     match /salasRocola/{codigo} {
       allow get: if logueado() && codigoValido(codigo);

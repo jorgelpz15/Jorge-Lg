@@ -10,6 +10,7 @@ const JUEGOS = {
   dados: { nombre: "Dados", frase: "tira dados y todos ven el mismo resultado" },
   pontepedo: { nombre: "Ponte Pedo", frase: "saca una carta y cumple el reto que te toque" },
   rocola: { nombre: "Rocola", frase: "adivina en qué año salió la canción" },
+  moneyroad: { nombre: "Money Road", frase: "cruza la carretera, junta monedas y apuesta con tus amigos" },
 };
 
 function fijarMeta(html, propiedad, valor) {

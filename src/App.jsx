@@ -15,6 +15,7 @@ const SemaforoApp = lazy(() => import("./semaforo/SemaforoApp.jsx"));
 const DadosApp = lazy(() => import("./dados/DadosApp.jsx"));
 const PontePedoApp = lazy(() => import("./pontepedo/PontePedoApp.jsx"));
 const RocolaApp = lazy(() => import("./rocola/RocolaApp.jsx"));
+const MoneyRoadApp = lazy(() => import("./moneyroad/MoneyRoadApp.jsx"));
 
 function Cargando({ onVolver }) {
   return <div style={S.page}><CargandoDado onVolver={onVolver} /></div>;
@@ -22,7 +23,7 @@ function Cargando({ onVolver }) {
 
 const CLAVE_LOCAL = "cah_sesion";
 
-const JUEGOS_VALIDOS = ["cah", "rebanar", "semaforo", "dados", "pontepedo", "rocola"];
+const JUEGOS_VALIDOS = ["cah", "rebanar", "semaforo", "dados", "pontepedo", "rocola", "moneyroad"];
 
 // Un link de invitación trae el juego (?juego=rebanar) y el código
 // (?codigo=1234). Los links viejos sin "juego" son siempre de CAH, para no
@@ -166,6 +167,10 @@ export default function App() {
 
   if (juego === "rocola") {
     return <Suspense fallback={<Cargando onVolver={() => setJuego(null)} />}><RocolaApp uid={uid} onVolverAlMenu={() => setJuego(null)} codigoInicial={codigoInicial} /></Suspense>;
+  }
+
+  if (juego === "moneyroad") {
+    return <Suspense fallback={<Cargando onVolver={() => setJuego(null)} />}><MoneyRoadApp uid={uid} onVolverAlMenu={() => setJuego(null)} codigoInicial={codigoInicial} /></Suspense>;
   }
 
   if (!codigo) {

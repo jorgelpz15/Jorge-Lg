@@ -40,6 +40,12 @@ body::before {
   body::before { animation: none; }
 }
 
+/* Money Road: pantalla completa; 100vh de respaldo para iOS anteriores a 15.4 (sin dvh). */
+.pista-money-road {
+  height: 100vh;
+  height: 100dvh;
+}
+
 input::placeholder {
   color: #7a7a7a;
 }

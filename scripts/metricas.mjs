@@ -15,6 +15,7 @@ const NOMBRES = {
   salas_dados: "Salas creadas · Dados",
   salas_pontepedo: "Salas creadas · Ponte Pedo",
   salas_rocola: "Salas creadas · Rocola",
+  salas_moneyroad: "Salas creadas · Money Road",
 };
 
 function token() {

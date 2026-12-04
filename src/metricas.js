@@ -12,7 +12,7 @@ function contar(id) {
   updateDoc(ref, { clics: increment(1) }).catch(() => setDoc(ref, { clics: 1 }).catch(() => {}));
 }
 
-export const JUEGOS_METRICA = ["cah", "rebanar", "semaforo", "dados", "pontepedo", "rocola"];
+export const JUEGOS_METRICA = ["cah", "rebanar", "semaforo", "dados", "pontepedo", "rocola", "moneyroad"];
 
 export function contarClicWhatsApp() { contar("whatsapp"); }
 

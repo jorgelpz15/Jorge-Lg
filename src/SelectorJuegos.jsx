@@ -47,6 +47,13 @@ const JUEGOS = [
     descripcion: "Alguien pone una canción — adivina en qué año salió. Gana quien se acerque más.",
     disponible: true,
   },
+  {
+    id: "moneyroad",
+    emoji: "💸",
+    nombre: "Money Road",
+    descripcion: "Cruza la carretera, junta monedas y esquiva los carros. Apuesten entre amigos: el que más junte se lleva el botín.",
+    disponible: true,
+  },
 ];
 
 export default function SelectorJuegos({ onElegir }) {
