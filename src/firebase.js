@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
+import { getAuth, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const env = (import.meta.env || {});
@@ -19,7 +19,12 @@ const firebaseConfig = {
 export const configuracionValida = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
 export const app = configuracionValida ? initializeApp(firebaseConfig) : null;
-export const auth = configuracionValida ? getAuth(app) : null;
+// En el navegador se usa initializeAuth SIN el resolvedor de ventanas emergentes: la app solo entra de forma
+// anónima, y getAuth() cargaría un script de Google (apis.google.com) que la política de seguridad (CSP) bloquea
+// y que además pesa de más. En Node (scripts de prueba) se sigue usando getAuth.
+export const auth = configuracionValida
+  ? (typeof window !== "undefined" ? initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }) : getAuth(app))
+  : null;
 export const db = configuracionValida ? getFirestore(app) : null;
 
 // Cada celular obtiene un usuario anónimo estable (su "identidad" de jugador).
