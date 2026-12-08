@@ -1,0 +1,20 @@
+/* Pie de marca FulmIA Studio (recuadro tocable que abre WhatsApp). Copiado del catálogo de Buñuelos. */
+.pie-fulmia { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 14px 0 6px; text-align: center; }
+.logo-fulmia { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+.logo-fulmia svg { height: 36px; width: auto; aspect-ratio: 280 / 120; display: block; }
+.pie-fulmia p { margin: 0; font-size: .75rem; color: #6B6660; }
+.pie-fulmia p.desarrollada-por { font-size: 1rem; font-weight: 600; color: #5B3DF5; letter-spacing: .02em; margin-bottom: 2px; }
+/* Recuadro completo tocable: cualquier toque dentro abre WhatsApp. */
+a.pie-enlace { text-decoration: none; padding: 14px 32px 12px; margin: 14px auto 6px; width: fit-content; max-width: 100%; border: 1.5px solid rgba(91, 61, 245, .35); border-radius: 18px; background: rgba(255, 255, 255, .65); cursor: pointer; transition: background .15s, border-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+a.pie-enlace:hover, a.pie-enlace:focus-visible { background: #fff; border-color: #5B3DF5; }
+a.pie-enlace:active { transform: scale(.98); }
+a.pie-enlace:focus-visible { outline: 3px solid rgba(91, 61, 245, .4); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { a.pie-enlace { transition: none; } a.pie-enlace:active { transform: none; } }
+
+/* Variante para fondos oscuros */
+.pie-oscuro p { color: #B5AFD6; }
+.pie-oscuro p.desarrollada-por { color: #FFC83D; }
+a.pie-enlace.pie-oscuro, .pie-fulmia.pie-oscuro { border: 1.5px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .06); border-radius: 18px; padding: 14px 32px 12px; margin: 14px auto 6px; width: fit-content; max-width: 100%; }
+a.pie-enlace.pie-oscuro:hover, a.pie-enlace.pie-oscuro:focus-visible { background: rgba(255, 255, 255, .12); border-color: #FFC83D; }
+/* Los colores y el margen de abajo del pie deben respetar la zona segura del iPhone (env(safe-area-inset-bottom)). */
+.pie-fulmia { margin-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }

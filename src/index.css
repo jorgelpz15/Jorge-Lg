@@ -7,18 +7,22 @@ body {
   margin: 0;
   background: #000;
   overscroll-behavior: none;
+  /* Con el iPhone en pantalla completa (barra de estado translúcida) el contenido empieza bajo la zona segura,
+     no debajo de la hora/notch. */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 /* Línea de marca FulmIA Studio con los colores de esta página (oro, blanco, oro suave sobre negro).
-   Fija al borde superior, bajo la zona segura del iPhone; no tapa ni mueve nada. Sin desenfoque ni
+   Solo en el MENÚ (<div class="linea-marca">): en las pantallas de juego no hay ninguna capa fija animada
+   cerca de los títulos (en iPhone una capa así los hacía ver borrosos). Fija al borde superior; no tapa ni mueve nada. Sin desenfoque ni
    transparencia de fondo: va en su propia capa para que su animación no repinte el texto de abajo. */
-body::before {
+.linea-marca {
   --fx-a: #FFD700;
   --fx-b: #FFFFFF;
   --fx-c: #FFF3A3;
   content: "";
   position: fixed;
-  top: env(safe-area-inset-top, 0px);
+  top: 0;
   left: 0;
   width: 200%;
   height: 2px;
@@ -37,13 +41,13 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  .linea-marca { animation: none; }
 }
 
 /* Money Road: pantalla completa; 100vh de respaldo para iOS anteriores a 15.4 (sin dvh). */
 .pista-money-road {
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - env(safe-area-inset-top, 0px));
+  height: calc(100dvh - env(safe-area-inset-top, 0px));
 }
 
 input::placeholder {

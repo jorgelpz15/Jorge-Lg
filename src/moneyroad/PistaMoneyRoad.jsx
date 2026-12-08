@@ -236,5 +236,5 @@ export default function PistaMoneyRoad({ sala, uid, codigo, onSalir }) {
 const contenedor = {
   display: "flex", flexDirection: "column", background: "#0a0a0a", color: "#fff",
   fontFamily: "'Helvetica Neue',Arial,sans-serif", width: "100%", maxWidth: 480, margin: "0 auto",
-  boxSizing: "border-box", overflow: "hidden", paddingTop: "env(safe-area-inset-top, 0px)",
+  boxSizing: "border-box", overflow: "hidden",
 };

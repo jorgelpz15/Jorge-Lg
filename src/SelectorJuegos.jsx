@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { S } from "./styles";
-import { MARCA_NOMBRE, linkWhatsApp } from "./marca";
-import LogoFulmia from "./LogoFulmia";
-import { contarClicWhatsApp } from "./metricas";
+import PieFulmia from "./PieFulmia";
 import MarcadorNoche from "./MarcadorNoche";
 import { tablaMarcador } from "./marcador";
 
@@ -12,6 +10,7 @@ const JUEGOS = [
     emoji: "🍆",
     nombre: "Cartas Contra la Humanidad",
     descripcion: "Humor negro, cada quien su celular. 3+ jugadores (o modo libre con 2).",
+    adultos: true,
     disponible: true,
   },
   {
@@ -59,7 +58,6 @@ const JUEGOS = [
 ];
 
 export default function SelectorJuegos({ onElegir }) {
-  const whatsapp = linkWhatsApp();
   const [copiado, setCopiado] = useState(false);
   const [verMarcador, setVerMarcador] = useState(false);
   const hayMarcador = tablaMarcador().length > 0;
@@ -85,7 +83,8 @@ export default function SelectorJuegos({ onElegir }) {
   if (verMarcador) return <MarcadorNoche onVolver={() => setVerMarcador(false)} />;
 
   return (
-    <div style={{ ...S.page, justifyContent: "flex-start", padding: "36px 20px" }}>
+    <main style={{ ...S.page, justifyContent: "flex-start", padding: "36px 20px" }}>
+      <div className="linea-marca" aria-hidden="true" />
       <h1 style={{ fontSize: 30, fontWeight: 900, color: "#fff", textAlign: "center", margin: "0 0 4px" }}>Juegos con amigos</h1>
       <p style={{ color: "#8a8a8a", fontSize: 13, textAlign: "center", margin: "0 0 32px" }}>Elige a qué van a jugar</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%", maxWidth: 380 }}>
@@ -110,11 +109,15 @@ export default function SelectorJuegos({ onElegir }) {
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <h2 style={{ fontSize: 17, fontWeight: 900, color: "#fff", margin: 0 }}>{j.nombre}</h2>
+                {j.adultos && (
+                  <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", border: "1px solid #ff6b6b", background: "#2a0f0f", padding: "2px 6px", borderRadius: 6 }}>+18</span>
+                )}
                 {!j.disponible && (
                   <span style={{ fontSize: 12, fontWeight: 700, color: "#000", background: "#ffd700", padding: "2px 6px", borderRadius: 6, letterSpacing: 0.5 }}>PRÓXIMAMENTE</span>
                 )}
               </div>
               <p style={{ fontSize: 12, color: "#888", margin: "4px 0 0", lineHeight: 1.4 }}>{j.descripcion}</p>
+              {j.adultos && <p style={{ fontSize: 12, color: "#ff8a8a", margin: "4px 0 0", lineHeight: 1.4, fontWeight: 700 }}>Contenido para adultos: solo mayores de 18 años.</p>}
             </div>
           </button>
         ))}
@@ -125,19 +128,8 @@ export default function SelectorJuegos({ onElegir }) {
       {hayMarcador && (
         <button style={{ ...S.navBtn, width: "100%", maxWidth: 380, marginTop: 10, color: "#ffd700" }} onClick={() => setVerMarcador(true)}>🏆 Marcador de la noche</button>
       )}
-      <div style={{ marginTop: 28, textAlign: "center" }}>
-        <p style={{ color: "#8a8a8a", fontSize: 12, margin: "0 0 2px" }}>Desarrollado por</p>
-        {whatsapp ? (
-          <a href={whatsapp} target="_blank" rel="noopener" onClick={contarClicWhatsApp} aria-label={`${MARCA_NOMBRE}, escribir por WhatsApp`}
-            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 44, minHeight: 44, padding: "7px 8px" }}>
-            <LogoFulmia alto={36} />
-          </a>
-        ) : (
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 8 }}><LogoFulmia alto={36} /></div>
-        )}
-        <p style={{ color: "#8a8a8a", fontSize: 12, margin: "2px 0 0" }}>© 2026 FulmIA Studio</p>
-      </div>
+      <div style={{ marginTop: 20, width: "100%" }}><PieFulmia /></div>
       <p style={{ color: "#8a8a8a", fontSize: 10, marginTop: 20 }}>v{__APP_VERSION__}</p>
-    </div>
+    </main>
   );
 }
